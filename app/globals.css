@@ -1,34 +1,45 @@
-@import url("https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Vazirmatn:wght@300;400;500;600;700;800;900&display=swap");
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #f2fbf4;
+  --foreground: #0a2417;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: "Vazirmatn", var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
+  --font-sans: "Vazirmatn", system-ui, sans-serif;
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  /* سبز زنده - بیس برند */
+  --color-green-50: #effdf4;
+  --color-green-100: #d8f9e4;
+  --color-green-200: #b3f1cb;
+  --color-green-300: #79e3a5;
+  --color-green-400: #3ccd78;
+  --color-green-500: #15b357;
+  --color-green-600: #099046;
+  --color-green-700: #08713a;
+  --color-green-800: #0a5931;
+  --color-green-900: #09492a;
+  --color-green-950: #032916;
+
+  /* لیمویی - اکسنت زنده */
+  --color-lime-400: #a3e635;
+  --color-lime-500: #84cc16;
 }
 
 html {
   direction: rtl;
   font-family: "Vazirmatn", Arial, sans-serif;
+  scroll-behavior: smooth;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
   font-family: "Vazirmatn", Arial, Helvetica, sans-serif;
+  -webkit-font-smoothing: antialiased;
 }
 
 * {
@@ -40,4 +51,48 @@ textarea,
 select {
   direction: rtl;
   text-align: right;
+}
+
+::selection {
+  background: var(--color-green-300);
+  color: var(--color-green-950);
+}
+
+::-webkit-scrollbar {
+  width: 9px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-green-50);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-green-300);
+  border-radius: 999px;
+}
+
+/* انیمیشن شناور برای آیکون هیرو */
+@keyframes float {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(-10px);
+  }
+}
+.animate-float {
+  animation: float 4s ease-in-out infinite;
+}
+
+/* درخشش نرم */
+@keyframes pulse-soft {
+  0%,
+  100% {
+    opacity: 0.5;
+  }
+  50% {
+    opacity: 0.9;
+  }
+}
+.animate-pulse-soft {
+  animation: pulse-soft 3s ease-in-out infinite;
 }

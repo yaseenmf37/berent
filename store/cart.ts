@@ -26,6 +26,7 @@ interface CartStore {
   setUserInfo: (info: UserInfo) => void;
   getUserInfo: () => UserInfo | null;
   setIsLoggedIn: (logged: boolean) => void;
+  logout: () => void;
   getTotal: () => number;
 }
 
@@ -95,6 +96,11 @@ export const useCartStore = create<CartStore>((set, get) => ({
 
   setIsLoggedIn: (logged) => {
     set({ isLoggedIn: logged });
+  },
+
+  logout: () => {
+    localStorage.removeItem("userInfo");
+    set({ userInfo: null, isLoggedIn: false });
   },
 
   getTotal: () => {
