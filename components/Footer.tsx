@@ -60,6 +60,12 @@ export default function Footer() {
           <p className="text-[11px] text-green-100/50 sm:text-xs">
             © ۱۴۰۴ — تمام حقوق محفوظ است
           </p>
+          <p className="text-[11px] text-green-100/50 sm:text-xs">
+            طراحی و توسعه توسط{" "}
+            <a href="https://hiradcode.ir" target="_blank" rel="noreferrer" className="font-semibold underline underline-offset-4 transition hover:text-lime-300">
+              هیراد کد
+            </a>
+          </p>
           <div className="flex gap-2.5">
             {[InstagramIcon, TelegramIcon, WhatsappIcon].map((Icon, i) => (
               <a
